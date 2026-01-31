@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Key, User, CreditCard, Lock, Trash2, Plus, Check } from 'lucide-react';
 import { Button, Card, Input, Spinner } from '@/components/ui';
 import { useCredentials, useDeleteCredential } from '@/api/credentials';
@@ -7,12 +7,8 @@ import { getApiKey, setApiKey, removeApiKey } from '@/api/client';
 
 export const SettingsPage: React.FC = () => {
   const [apiKeyInput, setApiKeyInput] = useState('');
-  const [savedApiKey, setSavedApiKey] = useState<string | null>(null);
+  const [savedApiKey, setSavedApiKey] = useState<string | null>(() => getApiKey());
   const [showSaved, setShowSaved] = useState(false);
-
-  useEffect(() => {
-    setSavedApiKey(getApiKey());
-  }, []);
 
   const handleSaveApiKey = () => {
     if (apiKeyInput.trim()) {
